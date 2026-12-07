@@ -1,0 +1,48 @@
+Research note verification | 2026-12-07
+Author  Yuanhongde Wang  (ORCID 0009-0002-0915-1481)
+
+Paper  PASS
+  pdfTeX 1.40.25 and BibTeX 0.99d (TeX Live 2023/Debian).
+  Ran from paper/:
+    pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  All four processes exited 0. All three pdfLaTeX passes produced six pages.
+  Errors 0. Warnings 0. Undefined references/citations 0.
+  Overfull boxes 0. Underfull boxes 0. BibTeX warnings 0.
+  Repeated in a fresh directory containing only the TeX source, bibliography,
+  barrier table and distributed reference files (main.aux, main.bbl).
+  The four-command build was warning-free there and the PDFs matched byte-for-byte.
+  PDF SHA-256  dd3366b96e0b5b1a48510aa7a2af1763b5f4bd97822911a59c3c41600739b460
+
+Lean  PASS
+  Lean 4.33.1. Toolchain hashes and declaration audits are in lean/verification.log.
+  Both submitted proofs matched their OMA source files byte-for-byte and exited 0
+  with lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean.
+  Proof-source sorry/admit tokens 0. Errors 0. Warnings 0.
+  OMA.disproof  [propext, Classical.choice, Quot.sound]
+  OMA.solution  [propext, Classical.choice, Quot.sound]
+  The Mathlib-only replay also exited 0 with the same two axiom lists.
+  Lean checked definitional equality between both standalone and OMA targets.
+  Root disproof PR 219636, head 81d3bdc8d68560b17003b02d4a1845a2f340a57f
+  Positivity PR 219586, head 5f2857698dcbd9afc6a603c6e64a8a9f606ea024
+
+Python  PASS
+  CPython 3.12.3, standard library only.
+  python3 scripts/verify.py exited 0.
+  diff -u against scripts/results.txt produced no output and exited 0.
+  Running under python3 -O produced the identical transcript.
+  Results SHA-256  fcff5b35b93c37061edc1a9ea1b12a773c778691ac77475939c5eace6add793f
+  All 2050 cubic counts (m=1,2; k=0,...,1024) and both exact Green intervals
+  matched the author's original certify_three.py at mo-open-problems-notes
+  revision e5e0baedb0acf8b67ea8a486488e39776c297ef3.
+  All 87 four-dimensional interior entries and 330 sorted box tests passed.
+
+Scope
+  Dimension 3: an explicit axial triple, exact arithmetic plus a Fourier proof.
+  Dimension 4: an explicit axial triple and universal disproof checked in Lean.
+  All n >= 3: transience/positivity in Lean; eventual axial violations by the
+  separate analytic proof in Section 5. Its scale threshold may depend on n.
+
+Metadata  PASS
+  CITATION.cff validated against the official CFF 1.2.0 JSON schema.
+  .zenodo.json parsed and matched the manuscript title, author identifier,
+  CC BY 4.0 license and publication/preprint resource type. DOI pending.

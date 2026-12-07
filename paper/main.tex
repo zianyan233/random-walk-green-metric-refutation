@@ -1,0 +1,346 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=0.92in,bottom=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyvrb,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+% Keep the archived pdfLaTeX output reproducible across build times.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\hypersetup{pdftitle={Refutation of the Simple Random Walk Green's Function Metric Conjecture on Z\string^n},
+  pdfauthor={Yuanhongde Wang},pdfsubject={Probability (math.PR) and combinatorics (math.CO)},
+  pdfkeywords={simple random walk, Green function, triangle inequality, Lean 4}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{e_1}
+\newcommand{\ind}{\mathbf{1}_{\{0\}}}
+\raggedbottom
+
+\title{\Large\bfseries Refutation of the Simple Random Walk Green's\\
+Function Metric Conjecture on \(\mathbb Z^n\)}
+\author{Yuanhongde Wang\thanks{Generative AI assisted with the mathematical derivations,
+  exposition and verification scripts. Lean 4 checked the four-dimensional disproof
+  and the all-dimensional positivity proof. Python checked the finite arithmetic.
+  The Fourier estimates and the large-distance expansion are proved in the text.}\\[-1pt]
+  {\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}}
+\date{\small December 7, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Green function of simple random walk on \(\Z^n\) decays like a constant times
+\(|x|^{2-n}\). Pruss asked whether raising it to the power \(1/(2-n)\) gives a
+metric. In dimension three, exact walk counts through time \(1024\) and a Fourier
+tail estimate give \(G_3(\e)-2G_3(2\e)>0.00062247\). In dimension four,
+rational sub- and supersolutions give \(G_4(2\e)-4G_4(4\e)\ge 0.003199739\),
+with a proof checked by the Lean kernel. Each inequality reverses the triangle
+inequality on three collinear lattice points. An axial expansion also gives
+violations at sufficiently large scales in every fixed dimension \(n\ge3\).
+\end{abstract}
+
+\section{The metric question}
+Let \(S_0=0\), and let the successive increments of \(S_k\) be independent and
+uniform on the \(2n\) coordinate steps \(\pm e_i\) of \(\Z^n\). Write
+\(p_k(x)=\Pr(S_k=x)\). For \(n\ge3\), define
+\[
+ G_n(x)=\sum_{k=0}^{\infty}p_k(x),\qquad
+ d_n(x,y)=
+ \begin{cases}
+ G_n(x-y)^{-1/(n-2)},&x\ne y,\\
+ 0,&x=y .
+ \end{cases}
+\]
+The first quantity counts visits in expectation, including time zero.
+Pruss's question \cite{pruss} asks whether \(d_n\) is a metric for every
+\(n\ge3\), with particular interest in \(n=3\). Indeed, the asymptotic
+\(G_n(x)=a_n|x|^{2-n}+O(|x|^{-n})\), \(a_n>0\), gives \(d_n(0,x)/|x|
+\to a_n^{-1/(n-2)}\) \cite[Theorem 4.3.1]{lawlerlimic}. On a collinear
+triple with equal increments, the leading Euclidean terms cancel exactly.
+
+\begin{theorem}\label{thm:main}
+For every \(n\ge3\), \(d_n\) is symmetric and positive off the diagonal.
+Its triangle inequality fails at \((0,\e,2\e)\) for \(n=3\) and at
+\((4\e,2\e,0)\) for \(n=4\). For each fixed \(n\ge3\) it also fails at
+\((0,m\e,2m\e)\) for every sufficiently large integer \(m\).
+\end{theorem}
+
+Reflecting every step gives \(p_k(x)=p_k(-x)\), hence symmetry. Once
+\(0<G_n(x)<\infty\), failure on an equal-increment triple with increment
+\(v\ne0\) is equivalent to
+\begin{equation}\label{eq:criterion}
+               G_n(v)>2^{\,n-2}G_n(2v).
+\end{equation}
+The negative exponent explains the direction of this test.
+
+\section{A superharmonic potential for all \texorpdfstring{\(n\ge3\)}{n ≥ 3}}
+Let \(P f(x)=(2n)^{-1}\sum_i(f(x+e_i)+f(x-e_i))\). With \(V_0=0\) and
+\(V_j(x)=\sum_{k<j}p_k(x)\) (over nonnegative \(k\)), the last-step
+decomposition gives
+\begin{equation}\label{eq:visits}
+          p_0=\ind,\qquad p_{k+1}=Pp_k,\qquad V_{j+1}=\ind+PV_j .
+\end{equation}
+A positive supersolution for this last recursion will bound the entire series.
+
+\begin{lemma}
+Put \(s=|x|^2=\sum_i x_i^2\), \(R=10000+s\), and \(h(x)=R^{-1/4}\).
+Then \(Ph(x)<h(x)\) at every \(x\in\Z^n\) for \(n\ge3\).
+\end{lemma}
+\begin{proof}
+For either neighbor in direction \(i\), put \(t=(1\pm2x_i)/R\). The bound
+\(2|x_i|\le (10000+x_i^2)/100\) gives \(1+t\ge99/100\). On that interval
+the second derivative of \(u^{-1/4}\) is bounded by
+\((5/16)(100/99)^{9/4}<1/3\) (even the exponent \(3\) suffices).
+Taylor's theorem at \(u=1\) yields
+\[
+                (1+t)^{-1/4}\le 1-t/4+t^2/6 .
+\]
+The means of \(t\) and \(t^2\) over the \(2n\) neighbors are \(1/R\) and
+\((1+4s/n)/R^2\), respectively. Thus
+\[
+ \frac{Ph(x)}{h(x)}
+ \le 1-\frac{1}{4R}+\frac{1+4s/n}{6R^2}
+ =1-\frac{29998n+(3n-8)s}{12nR^2}<1 .\qedhere
+\]
+\end{proof}
+
+Set \(c=h(0)-Ph(0)>0\) and \(B=h/c\). Then \(B-PB\ge\ind\), with
+equality at the origin. Applying the order-preserving operator \(P\) in
+\eqref{eq:visits} gives \(0\le V_j\le B\) by induction. Hence
+\(G_n(x)=\lim_j V_j(x)\le B(x)<\infty\). In particular the number of
+visits to the origin has finite expectation and is finite almost surely.
+For positivity, walk to \(x\) one coordinate at a time. This particular
+path, of length \(\ell=\sum_i|x_i|\), gives
+\(G_n(x)\ge p_\ell(x)\ge(2n)^{-\ell}>0\). Taking the real power in the
+definition of \(d_n\) proves positivity off the diagonal, the assertion
+called H2 in the formal reduction \cite{positivity}.
+
+\section{A rational certificate in dimension four}
+Write \(s=|x|^2\) and \(\varepsilon=10^{-7}\). The table in the appendix
+defines two rational functions \(L,U\) on \(s\le42\), constant under signed
+coordinate permutations. For \(s>42\) extend them by
+\[
+                    L(x)=0,\qquad U(x)=u(s)=\frac{1}{4(s+2)} .
+\]
+The comparison at the interface matters because a neighbor of an exterior
+site can see a table entry.
+
+\paragraph{Local inequalities.}
+For each \(0\le a\le b\le c\le d\le7\), take \(x=(a,b,c,d)\). For each
+of the eight signed moves, sort the absolute coordinates of the result and
+evaluate \(L,U\), retaining multiplicities. The table satisfies
+\begin{equation}\label{eq:tests}
+\begin{gathered}
+ 0\le L(x)\le2,\qquad 0\le U(x),\qquad \ind(x)+PU(x)\le U(x),\\
+ L(x)>0\quad\Longrightarrow\quad L(x)+\varepsilon\le\ind(x)+PL(x).
+\end{gathered}
+\end{equation}
+There are \(\binom{11}{4}=330\) such representatives. For example, at zero
+the upper test reads \(10^9+240266526\le1240266536\), and the lower
+test reads \(1234782690+100\le10^9+234829666\). The~Lean proof
+\cite{disproof} checks the full finite set by kernel reduction.
+The accompanying Python verifier checks the same inequalities on the
+printed table with rational arithmetic.
+
+If some \(|x_i|\ge8\), the site and all its neighbors have squared radius
+at least \(49\). It suffices to prove \(Pu\le u\) for the radial extension.
+Let \(A=s+3\) and \(D=A^2-4s>0\). The neighbor pair with coordinate
+\(v=x_i\) contributes
+\[
+ \frac1{4(A-2v)}+\frac1{4(A+2v)}
+ =\frac1{2A}\left(1+\frac{4v^2}{A^2-4v^2}\right)
+ \le\frac1{2A}\left(1+\frac{4v^2}{D}\right).
+\]
+Summing the four pairs and dividing by eight gives
+\(Pu\le(1+s/D)/(4A)\le1/[4(s+2)]\), since \(D-s(s+2)=9\).
+This proves \eqref{eq:tests} on the entire lattice.
+
+\paragraph{Comparison with the Green function.}
+Induction in \eqref{eq:visits} yields \(V_j\le U\). For \(0\le j\le
+2/\varepsilon\), we also have \(L\le V_j+2-j\varepsilon\).
+The base case is \(L\le2\). At a site with \(L>0\), apply \(P\) to the
+inductive bound and use the slack \(\varepsilon\) in \eqref{eq:tests}.
+At a zero of \(L\), the right side stays nonnegative throughout the induction.
+Taking \(j=20\,000\,000\) gives \(L\le V_j\le G_4\le U\). In particular,
+\[
+ G_4(2\e)\ge0.061425267,\qquad
+ 0.009355381\le G_4(4\e)\le0.014556382 .
+\]
+The first lower bound exceeds four times the last upper bound by
+\(0.003199739\). By \eqref{eq:criterion},
+\(d_4(4\e,0)>d_4(4\e,2\e)+d_4(2\e,0)\). This single triple disproves
+the universally quantified conjecture. The declaration \texttt{OMA.disproof}
+uses the proposition of the original question as its target. Its proof and
+the separate H2 proof each have the axiom list
+\(\{\mathtt{propext},\mathtt{Classical.choice},\mathtt{Quot.sound}\}\).
+
+\section{A Fourier certificate in dimension three}
+Fix \(K=1024\). We bound \(G_3(m\e)\) for \(m=1,2\) by splitting the
+series at time \(K\) \cite{cubic}. The two tails are each about \(0.02\),
+much larger than the margin we seek. We therefore need both a lower
+estimate for the first tail and an upper estimate for the second.
+
+\paragraph{Exact finite sums.}
+Let \(W_k(m)=6^kp_k(m\e)\). This count vanishes unless \(k\ge m\) and
+\(k\equiv m\pmod2\). Otherwise put \(h=(k+m)/2\), \(\ell=(k-m)/2\).
+With \(2j\) transverse steps, the transverse loop can be chosen in
+\(\binom{2j}{j}^2\) ways. Indeed, the change of coordinates
+\((y,z)\mapsto(y+z,y-z)\) turns each transverse step into a pair of
+independent signs. Interleaving the loop with the axial steps gives
+\[
+ W_k(m)=\sum_{j=0}^{\ell}
+ \binom{k}{2j}\binom{2j}{j}^{\!2}\binom{k-2j}{\ell-j}.
+\]
+Starting at \(\binom{k}{\ell}\), the summands are generated with successive ratio
+\((2j+2)(2j+1)(h-j)(\ell-j)/(j+1)^4\).
+With \(N_{-1}=0\), the integer recursion
+\(N_k=6N_{k-1}+W_k(m)\) gives the partial sum \(S_K(m)=N_K/6^K\).
+
+\begin{lemma}\label{lem:fourier}
+Let \(J_k=(3/(2\pi k))^{3/2}\). For \(m\in\{1,2\}\), \(k\ge1024\)
+and \(k\equiv m\pmod2\),
+\[
+                  |p_k(m\e)-2J_k|\le 2J_k\,14/k .
+\]
+\end{lemma}
+\begin{proof}
+On the torus \([-\pi,\pi]^3\) with measure \(d\mu=(2\pi)^{-3}\,d\theta\),
+put \(\phi=(\cos\theta_1+\cos\theta_2+\cos\theta_3)/3\).
+Fourier inversion gives \(p_k(m\e)=\int\phi^k\cos(m\theta_1)\,d\mu\).
+Translation by \((\pi,\pi,\pi)\) multiplies the integrand by
+\((-1)^{k+m}\). At matching parity the integral is twice the one over
+\(\phi\ge0\).
+
+Write \(r=|\theta|\), \(y=r^2/6\). On \(r\le1\) the cosine bounds yield
+\(1-y\le\phi\le1-y+y^2/2\), since \(\sum_i\theta_i^4\le r^4\).
+The same interval contains \(e^{-y}\), and its upper endpoint is at most
+\(e^{-11y/12}\) because \(y\le1/6\). Factoring the difference of two
+\(k\)-th powers and using \(11(k-1)/12\ge3k/4\) gives
+\[
+ |\phi^k\cos(m\theta_1)-e^{-ky}|
+ \le (k/2)y^2e^{-3ky/4}+(m^2/2)\theta_1^2e^{-ky}.
+\]
+The normalized full-space integral of \(e^{-ky}\) is \(J_k\). Differentiating
+it twice and using the one-coordinate Gaussian variance \(3/k\) bounds the
+integral of the right side by
+\[
+ \left[\frac{15}{8}(4/3)^{7/2}+\frac{3m^2}{2}\right]\frac{J_k}{k}
+ <12\,\frac{J_k}{k}.
+\]
+
+For \(r>1\) and \(\phi\ge0\), the chord estimate
+\(1-\cos t=2\sin^2(t/2)\ge2t^2/\pi^2\) gives
+\(\phi^k\le\exp[-2kr^2/(3\pi^2)]\le e^{-k/15}\).
+The normalized torus has volume one. This part contributes at most \(J_k/k\),
+since \(J_k>k^{-3/2}/5\) and
+\(e^{k/15}\ge(k/15)^8/8!\ge5k^{5/2}\). The last inequality holds at
+\(1024\) and its left-to-right ratio grows with \(k\).
+The missing Gaussian integral outside the ball is at most
+\(e^{-k/12}J_{k/2}\le J_k/k\), using \(e^{k/12}\ge(k/12)^2/2\ge3k\).
+Adding the three bounds and restoring the factor two proves the lemma.
+\end{proof}
+
+\paragraph{Summing one parity.}
+If \(q=K+1\) or \(K+2\) is the first omitted time of matching parity,
+integrating \(t^{-3/2}\) on intervals of length two gives
+\[
+ \frac1{\sqrt q}\le\sum_{j\ge0}(q+2j)^{-3/2}\le\frac1{\sqrt{q-2}} .
+\]
+From \(3.14<\pi<22/7\) we have
+\(0.659<2(3/(2\pi))^{3/2}<0.661\).
+Since \(32.04^2>K+2\) and \(31.98^2<K-1\), Lemma~\ref{lem:fourier}
+places each tail between the rational endpoints
+\[
+ T_-=\frac{0.659(1-14/K)}{32.04},
+ \qquad T_+=\frac{0.661(1+14/K)}{31.98}.
+\]
+Here are outward roundings of the resulting enclosures.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}\toprule
+\(m\)& \(S_{1024}(m)\) & \(G_3(m\e)\)\\\midrule
+1 & \([0.495780984794,\,0.495780984795]\) & \([0.516067821073,\,0.516732739310]\)\\
+2 & \([0.236770916158,\,0.236770916159]\) & \([0.257057752437,\,0.257722670673]\)\\\bottomrule
+\end{tabular}
+\end{center}
+Using the unrounded rationals, \(S_K(1)+T_- -2(S_K(2)+T_+)
+\ge0.000622479728\). Consequently
+\[
+             G_3(\e)-2G_3(2\e)>0.00062247>0 .
+\]
+By \eqref{eq:criterion}, \(d_3(0,2\e)>d_3(0,\e)+d_3(\e,2\e)\).
+
+\clearpage
+\section{The sign at large axial separations}
+The finite certificates give short axial triples. For dimensions \(n\ge5\), the sign of the triangle defect follows from the second term of the axial expansion. In this section \(n\ge3\) is fixed,
+and all error constants may depend on \(n\).
+
+Let \(\eta=(\theta_2,\ldots,\theta_n)\in[-\pi,\pi]^{n-1}\), and set
+\(\cosh s=1+\sum_{j=2}^n(1-\cos\theta_j)\), \(s\ge0\).
+The Green function has Fourier multiplier \(1/(1-\phi_n)\), where
+\(\phi_n=n^{-1}\sum_{j=1}^n\cos\theta_j\). Indeed the finite geometric
+sums converge almost everywhere and are bounded by \(2/(1-\phi_n)\), integrable because its only
+singularity has order \(|\theta|^{-2}\). Summing the series
+\(\sum_{l\in\Z}e^{-|l|s}e^{ilt}=\sinh s/(\cosh s-\cos t)\)
+and taking its \(m\)-th coefficient integrates out \(\theta_1\). This gives
+\begin{equation}\label{eq:laplace}
+ G_n(m\e)=\frac{n}{(2\pi)^{n-1}}\int_{[-\pi,\pi]^{n-1}}
+                     \frac{e^{-ms}}{\sinh s}\,d\eta,\qquad m\ge1 .
+\end{equation}
+
+Change variables to \(u_j=2\sin(\theta_j/2)\) for \(j\ge2\).
+In polar coordinates \(u=r\omega\), we have \(r=2\sinh(s/2)\) and
+\(r^{n-2}dr/\sinh s=r^{n-3}ds\).
+For small fixed \(s_0>0\), the region \(s<s_0\) contains complete spheres
+in the \(u\)-cube. The Jacobian factor satisfies, uniformly in \(\omega\),
+\[
+ \prod_{j=2}^n(1-u_j^2/4)^{-1/2}=1+r^2/8+O(r^4).
+\]
+Since \(r=s(1+s^2/24+O(s^4))\), the radial density after angular integration
+is \(|\mathbb S^{n-2}|s^{n-3}(1+ns^2/24+O(s^4))\,ds\).
+The part with \(s\ge s_0\) in \eqref{eq:laplace} is \(O(e^{-ms_0})\).
+Integrating the expansion against \(e^{-ms}\), with
+\(\int_0^\infty s^j e^{-ms}\,ds=j!\,m^{-j-1}\), now gives
+\[
+ G_n(m\e)=a_nm^{2-n}
+ \left(1+\frac{n(n-1)(n-2)}{24m^2}+O(m^{-4})\right),
+ \qquad a_n=\frac{n|\mathbb S^{n-2}|(n-3)!}{(2\pi)^{n-1}} .
+\]
+In particular, if \(b_n=a_n^{-1/(n-2)}\), taking the negative power yields
+\[
+ d_n(0,m\e)=b_n\left(m-\frac{n(n-1)}{24m}+O(m^{-3})\right).
+\]
+It follows that \(d_n(0,2m\e)-2d_n(0,m\e)
+=b_n n(n-1)/(16m)+O(m^{-3})>0\) for all sufficiently large \(m\).
+This proves the last assertion of Theorem~\ref{thm:main}, including every
+\(n\ge5\). The argument is analytic and gives a dimension-dependent existence
+statement. The explicit finite witnesses checked here are in dimensions three
+and four, with the four-dimensional inequality also checked in Lean.
+
+{\small\bibliographystyle{plain}
+\bibliography{references}}
+
+\clearpage
+\appendix
+\section{The four-dimensional barrier table}
+Each four-digit word \(abcd\) records the sorted absolute coordinates of one
+site with squared radius at most \(42\). The next two integers are \(10^9 L\)
+and \(10^9 U\). The verifier reads the same data file used to typeset these
+columns. For example, \(0002\) supplies the lower bound at \(2\e\) and
+\(0004\) the upper bound at \(4\e\).
+
+\newlength{\barrierwidth}
+\newlength{\numberwidth}
+\settowidth{\barrierwidth}{\small\ttfamily 0000 00000000000 00000000000}
+\settowidth{\numberwidth}{\small\ttfamily 000000000000}
+\newcommand{\barrierpanel}[2]{%
+  \begin{minipage}[t]{\barrierwidth}\small
+  \noindent\texttt{site}\makebox[\numberwidth][r]{\(10^9L\)}%
+  \makebox[\numberwidth][r]{\(10^9U\)}\par\smallskip
+  \hrule
+  \VerbatimInput[fontsize=\small,firstline=#1,lastline=#2]{barriers4.txt}
+  \end{minipage}}
+\begin{center}
+\barrierpanel{1}{44}\hspace{3em}\barrierpanel{45}{87}
+\end{center}
+\end{document}

@@ -1,0 +1,20 @@
+{
+  "title": "Refutation of the Simple Random Walk Green's Function Metric Conjecture on ℤⁿ",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "For simple random walk on the integer lattice, the proposed negative power of the Green function violates the triangle inequality. Exact finite certificates exhibit collinear counterexamples in dimensions three and four. A separate axial expansion proves failure for sufficiently large equal increments in every fixed dimension at least three. The deposit materials include the research note (CC BY 4.0), the Lean 4 proofs and a rational Python verifier (Apache-2.0).",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": ["simple random walk", "lattice Green function", "triangle inequality", "Lean 4", "math.PR", "math.CO"],
+  "related_identifiers": [
+    {"identifier": "https://mathoverflow.net/questions/456293", "scheme": "url", "relation": "references"},
+    {"identifier": "https://github.com/lefttosolve2/open-math-agents/pull/219636", "scheme": "url", "relation": "references"},
+    {"identifier": "https://github.com/lefttosolve2/open-math-agents/pull/219586", "scheme": "url", "relation": "references"}
+  ]
+}

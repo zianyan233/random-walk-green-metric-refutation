@@ -1,0 +1,2 @@
+# pdfLaTeX emits a trailing space on the first line of its reference map.
+paper/main.aux linguist-generated=true whitespace=-blank-at-eol

@@ -1,0 +1,40 @@
+\begin{thebibliography}{1}
+
+\bibitem{lawlerlimic}
+Gregory~F. Lawler and Vlada Limic.
+\newblock {\em Random Walk: A Modern Introduction}.
+\newblock Cambridge University Press, 2010.
+\newblock
+  \href{https://doi.org/10.1017/CBO9780511750854}{doi:10.1017/CBO9780511750854}.
+
+\bibitem{pruss}
+Alexander Pruss.
+\newblock Defining a metric on {$\mathbb Z^n$} using {Green's} function for the
+  simple random walk.
+\newblock MathOverflow question 456293, 2023.
+\newblock
+  \href{https://mathoverflow.net/questions/456293}{mathoverflow.net/questions/456293}.
+
+\bibitem{disproof}
+Yuanhongde Wang.
+\newblock Disproof of the {Green} metric conjecture in dimension four.
+\newblock Open Math Agents,
+  \href{https://github.com/lefttosolve2/open-math-agents/pull/219636}{pull
+  request 219636}, 2026.
+
+\bibitem{cubic}
+Yuanhongde Wang.
+\newblock Exact finite walk counts and outward rational {Fourier} tail bounds
+  on the cubic lattice.
+\newblock
+  \href{https://github.com/zianyan233/mo-open-problems-notes/blob/e5e0baedb0acf8b67ea8a486488e39776c297ef3/mo-456293/certify_three.py}{Computational
+  certificate, \texttt{certify\_three.py}}, 2026.
+
+\bibitem{positivity}
+Yuanhongde Wang.
+\newblock Positivity for the random walk {Green} distance.
+\newblock Open Math Agents,
+  \href{https://github.com/lefttosolve2/open-math-agents/pull/219586}{pull
+  request 219586}, 2026.
+
+\end{thebibliography}

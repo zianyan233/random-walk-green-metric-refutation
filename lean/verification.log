@@ -1,0 +1,14 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Standalone targets are definitionally equal to both OMA targets.
+
+Checking mo-456293.lean
+3be2f31019a4edb20f5d3c8e5b893db98a376ffa92fa249bbfca5620583f10e9  mo-456293.lean
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0; axiom audit passed.
+
+Checking mo-456293.R1.H2.lean
+479ccd488448fd1d9e9f55a24fc43ece7b85eb9f0b4ac4283ccf99f11ceda814  mo-456293.R1.H2.lean
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0; axiom audit passed.

@@ -1,0 +1,10 @@
+Z^3: exact walk counts through time 1024, inclusive
+m=1  partial sum in [0.495780984794, 0.495780984795]  G in [0.516067821073, 0.516732739310]
+m=2  partial sum in [0.236770916158, 0.236770916159]  G in [0.257057752437, 0.257722670673]
+Tail on either parity in [0.020286836278, 0.020951754515]
+G(e1) - 2 G(2e1) >= 0.000622479728 > 0.00062247
+
+Z^4: 87 interior orbits; all 330 sorted box representatives passed
+G(2e1) in [0.061425267, 0.066762809]
+G(4e1) in [0.009355381, 0.014556382]
+G(2e1) - 4 G(4e1) >= 0.003199739 > 0
