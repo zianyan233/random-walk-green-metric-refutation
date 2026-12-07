@@ -2,7 +2,7 @@
 
 **Yuanhongde Wang** · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · math.PR / math.CO
 
-![Zenodo DOI pending](https://img.shields.io/badge/Zenodo_DOI-pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24931567.svg)](https://doi.org/10.5281/zenodo.24931567)
 
 The proposed distance fails the triangle inequality on a single coordinate axis. In dimension three, the points have first coordinates 0, 1 and 2. In dimension four, they have first coordinates 4, 2 and 0. The note also proves that every fixed dimension at least three admits violations at all sufficiently large axial scales. [Research note (PDF)](paper/main.pdf) · [MathOverflow question 456293](https://mathoverflow.net/questions/456293)
 
@@ -43,6 +43,6 @@ cd paper && pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on
 
 ## Citation and licenses
 
-Use the preferred citation for the research note. The Zenodo DOI is pending. [Citation metadata](CITATION.cff)
+Use the preferred citation for the research note (Zenodo DOI: [`10.5281/zenodo.24931567`](https://doi.org/10.5281/zenodo.24931567)). [Citation metadata](CITATION.cff)
 
 The paper, including its source, PDF and appendix, is © 2026 Yuanhongde Wang under [CC BY 4.0](paper/LICENSE). The Lean proofs and verification code use the [Apache License 2.0](LICENSE). The Lean submissions originate in Open Math Agents (Left to Solve), copyright 2026 Guillaume Baud and the Left to Solve contributors. The linked OMA statement credits the formalization of the question to @MBMMurad.

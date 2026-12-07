@@ -7,6 +7,8 @@ authors:
     given-names: Yuanhongde
     orcid: 'https://orcid.org/0009-0002-0915-1481'
 license: Apache-2.0
+doi: "10.5281/zenodo.24931567"
+url: "https://doi.org/10.5281/zenodo.24931567"
 preferred-citation:
   type: unpublished
   title: "Refutation of the Simple Random Walk Green's Function Metric Conjecture on ℤⁿ"
@@ -15,5 +17,7 @@ preferred-citation:
       given-names: Yuanhongde
       orcid: 'https://orcid.org/0009-0002-0915-1481'
   year: 2026
+  doi: "10.5281/zenodo.24931567"
+  url: "https://doi.org/10.5281/zenodo.24931567"
   notes: 'Research note, December 7, 2026. Subjects math.PR and math.CO.'
   license: CC-BY-4.0
